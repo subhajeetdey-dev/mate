@@ -2,12 +2,13 @@
 
 import { useActionState, useState } from "react";
 import { requestOtp, verifyOtp, type ActionState } from "@/app/(auth)/login/actions";
+import { SubmitButton } from "@/components/submit-button";
 
 const initial: ActionState = { ok: false };
 
 export function LoginForm() {
-  const [sent, requestAction, requesting] = useActionState(requestOtp, initial);
-  const [verified, verifyAction, verifying] = useActionState(verifyOtp, initial);
+  const [sent, requestAction] = useActionState(requestOtp, initial);
+  const [verified, verifyAction] = useActionState(verifyOtp, initial);
   const [editingEmail, setEditingEmail] = useState(false);
 
   const awaitingCode = sent.ok && sent.email && !editingEmail ? sent.email : null;
@@ -16,7 +17,9 @@ export function LoginForm() {
     <div className="w-full max-w-sm space-y-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50">
       <div>
         <h1 className="text-2xl font-semibold">Find your ideal roommate</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">Log in or create an account with your email.</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          Log in or create an account with your email.
+        </p>
       </div>
 
       {!awaitingCode ? (
@@ -38,13 +41,9 @@ export function LoginForm() {
               {sent.message}
             </p>
           )}
-          <button
-            type="submit"
-            disabled={requesting}
-            className="w-full rounded-lg bg-zinc-950 py-2 font-medium text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
-          >
-            {requesting ? "Sending..." : "Send code"}
-          </button>
+          <SubmitButton className="w-full" pendingText="Sending...">
+            Send code
+          </SubmitButton>
         </form>
       ) : (
         <form action={verifyAction} className="space-y-4">
@@ -81,13 +80,9 @@ export function LoginForm() {
               {verified.message}
             </p>
           )}
-          <button
-            type="submit"
-            disabled={verifying}
-            className="w-full rounded-lg bg-zinc-950 py-2 font-medium text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
-          >
-            {verifying ? "Checking..." : "Verify and continue"}
-          </button>
+          <SubmitButton className="w-full" pendingText="Checking...">
+            Verify and continue
+          </SubmitButton>
         </form>
       )}
     </div>

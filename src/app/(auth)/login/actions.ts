@@ -15,13 +15,13 @@ const requestSchema = z.object({
 
 const verifySchema = z.object({
   email: emailSchema,
-  otp: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code"),
+  otp: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, "Enter the 6-digit code"),
 });
 
-export async function requestOtp(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+export async function requestOtp(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const parsed = requestSchema.safeParse({
     email: String(formData.get("email") ?? ""),
   });
@@ -36,10 +36,7 @@ export async function requestOtp(
   return { ok: true, email: parsed.data.email, message: "Code sent ✓" };
 }
 
-export async function verifyOtp(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+export async function verifyOtp(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const parsed = verifySchema.safeParse({
     email: String(formData.get("email") ?? ""),
     otp: String(formData.get("otp") ?? ""),

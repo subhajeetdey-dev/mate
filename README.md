@@ -17,17 +17,17 @@ Roommate Finder helps young people (students and working professionals) find peo
 
 ## Tech Stack
 
-| Area | Technology |
-|---|---|
-| Framework | [Next.js](https://nextjs.org/) (App Router) |
-| Language | [TypeScript](https://www.typescriptlang.org/) |
-| Styling | [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) |
-| Database | [PostgreSQL](https://www.postgresql.org/) with [Prisma](https://www.prisma.io/) |
-| Validation | [Zod](https://zod.dev/) |
-| Phone parsing | [libphonenumber-js](https://github.com/catamphetamine/libphonenumber-js) |
-| Auth | Auth.js (NextAuth) with OTP |
-| Images | ImageKit |
-| Hosting | Vercel |
+| Area          | Technology                                                                      |
+| ------------- | ------------------------------------------------------------------------------- |
+| Framework     | [Next.js](https://nextjs.org/) (App Router)                                     |
+| Language      | [TypeScript](https://www.typescriptlang.org/)                                   |
+| Styling       | [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)  |
+| Database      | [PostgreSQL](https://www.postgresql.org/) with [Prisma](https://www.prisma.io/) |
+| Validation    | [Zod](https://zod.dev/)                                                         |
+| Phone parsing | [libphonenumber-js](https://github.com/catamphetamine/libphonenumber-js)        |
+| Auth          | Auth.js (NextAuth) with OTP                                                     |
+| Images        | ImageKit                                                                        |
+| Hosting       | Vercel                                                                          |
 
 ## Architecture
 
@@ -92,13 +92,13 @@ Copy the example file and fill in your values:
 cp .env.example .env.local
 ```
 
-| Variable | Description |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `AUTH_SECRET` | Random secret for Auth.js (`openssl rand -base64 32`) |
-| `SMS_PROVIDER_KEY` | SMS OTP provider key (for example, Twilio Verify or MSG91) |
-| `EMAIL_PROVIDER_KEY` | Email provider key for email OTP |
-| `IMAGEKIT_*` | ImageKit credentials for profile photos |
+| Variable             | Description                                                |
+| -------------------- | ---------------------------------------------------------- |
+| `DATABASE_URL`       | PostgreSQL connection string                               |
+| `AUTH_SECRET`        | Random secret for Auth.js (`openssl rand -base64 32`)      |
+| `SMS_PROVIDER_KEY`   | SMS OTP provider key (for example, Twilio Verify or MSG91) |
+| `EMAIL_PROVIDER_KEY` | Email provider key for email OTP                           |
+| `IMAGEKIT_*`         | ImageKit credentials for profile photos                    |
 
 Never commit `.env*.local` files.
 
@@ -119,15 +119,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Build for production |
-| `npm run start` | Run the production build |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format code with Prettier |
+| Command                | Purpose                                 |
+| ---------------------- | --------------------------------------- |
+| `npm run dev`          | Start the development server            |
+| `npm run build`        | Build for production                    |
+| `npm run start`        | Run the production build                |
+| `npm run lint`         | Run ESLint                              |
+| `npm run format`       | Format code with Prettier               |
 | `npm run format:check` | Check formatting without changing files |
-| `npm test` | Run unit tests (matching logic) |
+| `npm test`             | Run unit tests (matching logic)         |
 
 ## Contributing
 
