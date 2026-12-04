@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { requestOtp, verifyOtp, type ActionState } from "@/app/(auth)/login/actions";
 import { SubmitButton } from "@/components/submit-button";
+import Link from "next/link";
 
 const initial: ActionState = { ok: false };
 
@@ -83,6 +84,15 @@ export function LoginForm() {
           <SubmitButton className="w-full" pendingText="Checking...">
             Verify and continue
           </SubmitButton>
+          <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
+            Don&apos;t have an account?{" "}
+            <Link
+              href="/signup"
+              className="font-medium text-zinc-950 underline underline-offset-2 dark:text-zinc-50"
+            >
+              Sign up
+            </Link>
+          </p>
         </form>
       )}
     </div>
